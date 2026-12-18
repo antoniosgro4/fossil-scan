@@ -1,0 +1,13 @@
+/* Telefono: mappa sopra, pannello sotto, sezioni a portata di pollice. */
+html,body{overscroll-behavior:none}body{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) 26px minmax(0,var(--pan,46%)) auto auto;padding-top:env(safe-area-inset-top);position:relative}
+body[data-vista=mappa]{--pan:0px}body[data-vista=testo]{--pan:82%}body[data-vista=testo] #modi{display:none}
+#mappa{grid-row:1;height:auto;min-height:0}#maniglia{z-index:2}main#pannello{grid-row:3;display:block;border:0;-webkit-overflow-scrolling:touch}.p{padding:4px 16px 24px}.p p,.prosa{font-size:16px}
+#maniglia{grid-row:2;border:0;border-radius:0;background:var(--carta);padding:0;display:grid;place-items:center}#maniglia i{width:44px;height:5px;border-radius:3px;background:var(--tenue)}
+nav{grid-row:4;margin:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--inchiostro);gap:0}nav button{min-height:52px;padding:6px 4px;border-bottom:0;border-top:3px solid transparent}nav button[aria-selected=true]{border-color:#f2c230}
+#stato{grid-row:5;background:var(--inchiostro);color:#d5e3e4;font-size:12.5px;text-align:center;padding:0 8px calc(5px + env(safe-area-inset-bottom))}
+#modi{position:absolute;z-index:900;top:calc(10px + env(safe-area-inset-top));right:10px;display:flex}#modi button{min-height:44px;border-radius:0;margin-left:-1px;padding:6px 12px}#modi button:first-child{border-radius:3px 0 0 3px}#modi button:last-child{border-radius:0 3px 3px 0}#modi button[aria-pressed=true]{background:var(--inchiostro);color:#fff}
+.azioni button,.filtri2 select,.filtri2 label{min-height:46px}.filtri2 label{display:flex;align-items:center;gap:8px}.filtri2 input{width:22px;height:22px}.voci button{min-height:48px}
+.leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:40px!important}.leaflet-container{background:#cfe3ea}
+.luogo{font:600 12px var(--ui);white-space:nowrap;color:#17323a;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;transform:translate(-50%,-50%);width:max-content}.luogo.cima{font-weight:400}.luogo.cima::before{content:"▲ ";font-size:9px}.luogo.acqua{color:#1f6a8c;font-weight:400}
+.legenda{font-size:12px}
+@media(orientation:landscape) and (max-height:520px){body{grid-template-columns:1fr 46%;grid-template-rows:minmax(0,1fr) auto auto}#mappa{grid-row:1/4;grid-column:1}#maniglia{display:none}main#pannello{grid-row:1;grid-column:2}nav{grid-row:2;grid-column:2}#stato{grid-row:3;grid-column:2}#modi{right:auto;left:60px}}

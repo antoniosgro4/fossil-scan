@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fossil Scan</title><meta name="theme-color" content="#17323a"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="stile.css"><link rel="stylesheet" href="telefono.css"></head>
+<body data-vista="meta">
+<section id="mappa" aria-label="Mappa geologica"></section>
+<div id="modi" role="group" aria-label="Che cosa mostra la mappa"><button data-m="geo" aria-pressed="true">Rocce</button><button data-m="indice" aria-pressed="false">Indice</button><button data-m="vincoli" aria-pressed="false">Vincoli</button></div>
+<button id="maniglia" aria-label="Allarga o riduci il pannello"><i></i></button>
+<main id="pannello" aria-live="polite"><div class="p" id="t-campo"><p>Carico la mappa…</p></div><div class="p" id="t-scheda" hidden><p>Tocca la mappa per sapere che roccia c'è in un punto.</p></div><div class="p" id="t-norme" hidden></div></main>
+<nav role="tablist" aria-label="Sezioni"><button role="tab" data-t="campo" aria-selected="true">Sul campo</button><button role="tab" data-t="scheda" aria-selected="false">Scheda</button><button role="tab" data-t="norme" aria-selected="false">Norme e fonti</button></nav>
+<p id="stato" role="status">Preparo l'uso senza rete…</p>
+<script src="leaflet.js"></script><script src="avvio.js"></script><script src="comune.js"></script><script src="campo.js"></script><script src="calcolo.js"></script><script src="telefono.js"></script>
+</body></html>
